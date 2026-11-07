@@ -6,18 +6,18 @@ export interface ColorOption {
 
 /** Palette offered in the category form. Mid-tone colors that read well on light and dark. */
 export const CATEGORY_COLORS: readonly ColorOption[] = [
-  { value: '#6d5bd0', label: 'categories.colors.violet' },
-  { value: '#9b51e0', label: 'categories.colors.purple' },
-  { value: '#e0457b', label: 'categories.colors.pink' },
-  { value: '#d64545', label: 'categories.colors.red' },
-  { value: '#e8772e', label: 'categories.colors.orange' },
-  { value: '#c99a06', label: 'categories.colors.mustard' },
-  { value: '#2e9d5b', label: 'categories.colors.green' },
-  { value: '#14a89c', label: 'categories.colors.teal' },
-  { value: '#1f8fb3', label: 'categories.colors.petrol' },
-  { value: '#2f80ed', label: 'categories.colors.blue' },
-  { value: '#5f7d8c', label: 'categories.colors.slate' },
-  { value: '#7b8794', label: 'categories.colors.gray' },
+  { value: '#6b7fb8', label: 'categories.colors.violet' },
+  { value: '#8a6bb8', label: 'categories.colors.purple' },
+  { value: '#c4577a', label: 'categories.colors.pink' },
+  { value: '#b85450', label: 'categories.colors.red' },
+  { value: '#c8743a', label: 'categories.colors.orange' },
+  { value: '#b8912e', label: 'categories.colors.mustard' },
+  { value: '#3f9a63', label: 'categories.colors.green' },
+  { value: '#2f9a8f', label: 'categories.colors.teal' },
+  { value: '#3f86a8', label: 'categories.colors.petrol' },
+  { value: '#3f7cc0', label: 'categories.colors.blue' },
+  { value: '#5b6b9a', label: 'categories.colors.slate' },
+  { value: '#8a8f98', label: 'categories.colors.gray' },
 ];
 
 export interface IconOption {

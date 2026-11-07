@@ -64,7 +64,7 @@
       "message": "Seus dados atuais serão substituídos pelos dados de exemplo.",
       "confirm": "Restaurar"
     },
-    "cleared": "Dados apagados. Comece do zero!",
+    "cleared": "Dados apagados",
     "restored": "Dados de demonstração restaurados."
   }
 }

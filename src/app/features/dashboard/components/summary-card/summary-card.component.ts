@@ -1,25 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { BrlPipe } from '../../../../shared/pipes/brl.pipe';
 
 export type SummaryTone = 'balance' | 'income' | 'expense';
 
-const ICONS: Record<SummaryTone, string> = {
-  balance: 'account_balance',
-  income: 'arrow_downward',
-  expense: 'arrow_upward',
-};
-
 @Component({
   selector: 'app-summary-card',
-  imports: [MatIconModule, BrlPipe],
+  imports: [BrlPipe],
   template: `
-    <div class="card__header">
-      <span class="card__label">{{ label() }}</span>
-      <span class="card__icon" aria-hidden="true"
-        ><mat-icon>{{ icon() }}</mat-icon></span
-      >
-    </div>
+    <span class="card__label">{{ label() }}</span>
     <p class="card__value tabular" [class.card__value--negative]="valueCents() < 0">
       {{ valueCents() | brl }}
     </p>
@@ -36,6 +24,4 @@ export class SummaryCardComponent {
   readonly valueCents = input.required<number>();
   readonly tone = input<SummaryTone>('balance');
   readonly hint = input<string>();
-
-  protected readonly icon = computed(() => ICONS[this.tone()]);
 }

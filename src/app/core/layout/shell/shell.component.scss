@@ -16,7 +16,7 @@
   background: var(--mat-sys-primary);
   color: var(--mat-sys-on-primary);
   transform: translateY(-200%);
-  transition: transform 150ms ease;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 
   &:focus {
     transform: translateY(0);
@@ -57,18 +57,13 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: linear-gradient(
-    135deg,
-    var(--mat-sys-primary),
-    color-mix(in srgb, var(--mat-sys-tertiary) 70%, var(--mat-sys-primary))
-  );
+  background: var(--mat-sys-primary);
   color: var(--mat-sys-on-primary);
 }
 
 .brand__name {
   font: var(--mat-sys-title-large);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 
 .shell__footnote {
@@ -87,8 +82,7 @@
   top: 0;
   z-index: 2;
   gap: 8px;
-  background: color-mix(in srgb, var(--mat-sys-surface-container-low) 85%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--mat-sys-surface-container-low);
 }
 
 .topbar__title {

@@ -12,21 +12,21 @@ export interface ChartPalette {
 
 /** Mirrors the CSS tokens in `styles.scss` (canvas cannot read `light-dark()`). */
 const LIGHT: ChartPalette = {
-  text: '#1d1b20',
-  mutedText: '#49454f',
-  grid: 'rgba(29, 27, 32, 0.08)',
+  text: '#171717',
+  mutedText: '#737373',
+  grid: 'rgba(23, 23, 23, 0.08)',
   income: '#14804a',
   expense: '#c4314b',
   surface: '#ffffff',
 };
 
 const DARK: ChartPalette = {
-  text: '#e6e0e9',
-  mutedText: '#cac4d0',
-  grid: 'rgba(230, 224, 233, 0.1)',
+  text: '#ededed',
+  mutedText: '#85858b',
+  grid: 'rgba(237, 237, 237, 0.08)',
   income: '#5ed69a',
   expense: '#ff8fa3',
-  surface: '#141218',
+  surface: '#19191b',
 };
 
 /** Chart colors that follow the current theme. Must run in an injection context. */
@@ -36,3 +36,5 @@ export function injectChartPalette(): Signal<ChartPalette> {
 }
 
 export const CHART_FONT = { family: 'Inter, Roboto, system-ui, sans-serif', size: 12 };
+/** Axis ticks are figures, so they use the ledger mono like every amount on screen. */
+export const CHART_MONO_FONT = { family: "'IBM Plex Mono', ui-monospace, monospace", size: 12 };

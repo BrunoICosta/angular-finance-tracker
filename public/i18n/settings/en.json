@@ -64,7 +64,7 @@
       "message": "Your current data will be replaced by the sample data.",
       "confirm": "Restore"
     },
-    "cleared": "Data cleared. Start fresh!",
+    "cleared": "Data cleared",
     "restored": "Demo data restored."
   }
 }

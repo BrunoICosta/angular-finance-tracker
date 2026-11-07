@@ -13,7 +13,7 @@
 
   @media (min-width: 720px) {
     gap: 16px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
 
     app-summary-card:first-child {
       grid-column: auto;
@@ -28,7 +28,8 @@
   grid-template-columns: 1fr;
 
   @media (min-width: 1024px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* The monthly chart is the main chart, so it takes the wider column. */
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
 }
 
@@ -80,11 +81,11 @@
     var(--mat-sys-surface-container) 100%
   );
   background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
+  animation: shimmer 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .chart-skeleton--tall {
-  height: 360px;
+  height: 320px;
 }
 
 @keyframes shimmer {

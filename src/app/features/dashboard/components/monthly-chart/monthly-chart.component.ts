@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { formatDate } from '@angular/common';
-import { ChartConfiguration } from 'chart.js';
+import { Chart, ChartConfiguration } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 import { translateSignal } from '@jsverse/transloco';
 import { LanguageService } from '../../../../core/i18n/language.service';
 import { MonthlyTotals } from '../../../../core/domain/finance-calculations';
 import { formatBrl, fromCents } from '../../../../shared/utils/money';
 import { monthStart } from '../../../../shared/utils/month';
-import { CHART_FONT, injectChartPalette } from '../../data-access/chart-theme';
+import { CHART_FONT, CHART_MONO_FONT, injectChartPalette } from '../../data-access/chart-theme';
 
 /** Axis labels like `R$ 8 mil` / `R$8K`. */
 function compactBrl(locale: string): Intl.NumberFormat {
@@ -38,7 +38,7 @@ function compactBrl(locale: string): Intl.NumberFormat {
   styles: `
     .chart {
       position: relative;
-      height: 360px;
+      height: 320px;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -72,21 +72,25 @@ export class MonthlyChartComponent {
 
   protected readonly data = computed<ChartConfiguration<'bar'>['data']>(() => {
     const palette = this.palette();
+    // The selected (last) month at full strength, earlier months at 60% (hex alpha 99).
+    const last = this.months().length - 1;
+    const shade = (color: string) =>
+      this.months().map((_, i) => (i === last ? color : color + '99'));
     return {
       labels: this.labels(),
       datasets: [
         {
           label: this.incomeLabel(),
           data: this.months().map((item) => fromCents(item.incomeCents)),
-          backgroundColor: palette.income,
-          borderRadius: 6,
+          backgroundColor: shade(palette.income),
+          borderRadius: 2,
           maxBarThickness: 28,
         },
         {
           label: this.expenseLabel(),
           data: this.months().map((item) => fromCents(item.expenseCents)),
-          backgroundColor: palette.expense,
-          borderRadius: 6,
+          backgroundColor: shade(palette.expense),
+          borderRadius: 2,
           maxBarThickness: 28,
         },
       ],
@@ -106,15 +110,20 @@ export class MonthlyChartComponent {
         x: {
           grid: { display: false },
           border: { color: palette.grid },
-          ticks: { color: palette.mutedText, font: CHART_FONT },
+          ticks: { color: palette.mutedText, font: CHART_MONO_FONT },
         },
         y: {
           beginAtZero: true,
           grid: { color: palette.grid },
           border: { display: false },
+          // shortcut: Chart.js sizes this axis a few px short for the widest mono label (R$ 10 mil);
+          // pad it instead of clipping. Drop if a Chart.js upgrade fixes the measurement.
+          afterFit: (axis) => {
+            axis.width += 8;
+          },
           ticks: {
             color: palette.mutedText,
-            font: CHART_FONT,
+            font: CHART_MONO_FONT,
             maxTicksLimit: 6,
             callback: (value) => axisFormat.format(Number(value)),
           },
@@ -127,7 +136,12 @@ export class MonthlyChartComponent {
             color: palette.text,
             font: CHART_FONT,
             usePointStyle: true,
-            pointStyle: 'rectRounded',
+            pointStyle: 'rect',
+            // Legend swatches show the full series color, not the faded earlier months.
+            generateLabels: (chart) =>
+              Chart.defaults.plugins.legend.labels
+                .generateLabels(chart)
+                .map((item, i) => ({ ...item, fillStyle: [palette.income, palette.expense][i] })),
           },
         },
         tooltip: {

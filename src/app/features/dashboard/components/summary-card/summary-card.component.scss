@@ -1,10 +1,7 @@
 :host {
-  --tone: var(--mat-sys-primary);
-  --tone-container: var(--mat-sys-primary-container);
-
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   padding: 16px;
   border: 1px solid var(--app-border);
   border-radius: var(--app-radius);
@@ -15,70 +12,29 @@
   }
 }
 
-:host(.card--income) {
-  --tone: var(--app-income);
-  --tone-container: var(--app-income-container);
-}
-
-:host(.card--expense) {
-  --tone: var(--app-expense);
-  --tone-container: var(--app-expense-container);
-}
-
-:host(.card--balance) {
-  border-color: transparent;
-  background: linear-gradient(
-    135deg,
-    var(--mat-sys-primary-container),
-    color-mix(in srgb, var(--mat-sys-primary-container) 30%, var(--app-card))
-  );
-  color: var(--mat-sys-on-primary-container);
-
-  .card__label,
-  .card__hint {
-    color: color-mix(in srgb, var(--mat-sys-on-primary-container) 80%, transparent);
-  }
-}
-
-.card__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .card__label {
   font: var(--mat-sys-label-large);
   color: var(--mat-sys-on-surface-variant);
 }
 
-.card__icon {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--tone-container);
-  color: var(--tone);
-}
-
 .card__value {
   margin: 0;
   font: var(--mat-sys-title-large);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 
+/* The balance reads like the closing line of a statement: the largest figure on the screen. */
 @media (min-width: 720px) {
   .card__value {
-    font: var(--mat-sys-headline-medium);
-    font-weight: 700;
+    font: var(--mat-sys-headline-small);
+    font-weight: 500;
   }
-}
 
-:host(.card--balance) .card__value {
-  font: var(--mat-sys-headline-medium);
-  font-weight: 700;
+  :host(.card--balance) .card__value {
+    font: var(--mat-sys-headline-medium);
+    font-weight: 500;
+  }
 }
 
 .card__value--negative {

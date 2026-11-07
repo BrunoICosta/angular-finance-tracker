@@ -49,14 +49,14 @@ import { SelectedMonthStore } from '../../../core/state/selected-month.store';
       display: inline-flex;
       align-items: center;
       border: 1px solid var(--app-border);
-      border-radius: 999px;
+      border-radius: var(--app-radius-sm);
       background: var(--app-card);
     }
     .navigator__label {
       min-width: 9.5rem;
       text-align: center;
       font: var(--mat-sys-title-small);
-      font-weight: 600;
+      font-weight: 500;
     }
     .navigator__label::first-letter {
       text-transform: uppercase;

@@ -16,7 +16,7 @@ import { LocalDatePipe } from '../../../../shared/pipes/local-date.pipe';
         <li class="recent__item">
           <app-category-icon
             [icon]="category?.icon ?? 'help'"
-            [color]="category?.color ?? '#7b8794'"
+            [color]="category?.color ?? '#8a8f98'"
           />
           <div class="recent__text">
             <span class="recent__description">{{ transaction.description }}</span>
@@ -47,7 +47,7 @@ import { LocalDatePipe } from '../../../../shared/pipes/local-date.pipe';
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 10px 0;
+      padding: 12px 0;
     }
     .recent__item + .recent__item {
       border-top: 1px solid var(--app-border);
@@ -69,7 +69,7 @@ import { LocalDatePipe } from '../../../../shared/pipes/local-date.pipe';
       font: var(--mat-sys-body-small);
     }
     .recent__amount {
-      font-weight: 600;
+      font-weight: 500;
       white-space: nowrap;
     }
   `,

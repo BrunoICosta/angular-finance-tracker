@@ -81,7 +81,7 @@ const TYPE_ALIASES: Record<string, TransactionType> = {
   expense: 'expense',
 };
 
-const NEW_CATEGORY_COLORS = ['#5f7d8c', '#2f80ed', '#14a89c', '#e8772e', '#9b51e0', '#c99a06'];
+const NEW_CATEGORY_COLORS = ['#7a8a94', '#3f7cc0', '#2f9a8f', '#c8743a', '#8a6bb8', '#b8912e'];
 
 export interface CsvImportError {
   /** 1-based line number in the file (the header is line 1). */

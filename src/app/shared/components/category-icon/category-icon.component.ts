@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 
-/** Round badge with the category icon tinted by its color. Decorative: pair it with a text label. */
+/** Round badge with the category icon and a dot in its color. Decorative: pair it with a text label. */
 @Component({
   selector: 'app-category-icon',
   imports: [MatIconModule],
@@ -13,15 +13,25 @@ import { MatIconModule } from '@angular/material/icon';
   },
   styles: `
     :host {
+      position: relative;
       display: inline-grid;
       flex: none;
       place-items: center;
       border-radius: 50%;
-      color: light-dark(
-        var(--category-color),
-        color-mix(in srgb, var(--category-color) 65%, white)
-      );
-      background: color-mix(in srgb, var(--category-color) 18%, transparent);
+      color: var(--mat-sys-on-surface-variant);
+      background: var(--mat-sys-surface-container);
+    }
+    /* The category color lives in a small dot, so lists stay calm. */
+    :host::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--category-color);
+      box-shadow: 0 0 0 2px var(--app-card);
     }
     mat-icon {
       width: 20px;

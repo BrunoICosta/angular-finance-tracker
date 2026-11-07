@@ -15,7 +15,7 @@
 .description {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -41,16 +41,16 @@
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 10px 2px 2px;
+  gap: 8px;
+  padding: 2px 12px 2px 2px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--category-color) 10%, transparent);
+  background: var(--mat-sys-surface-container);
   white-space: nowrap;
 }
 
 .amount {
   text-align: right;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }
 

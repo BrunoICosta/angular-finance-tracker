@@ -19,7 +19,7 @@ import { MatIconModule } from '@angular/material/icon';
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       padding: 32px 16px;
       text-align: center;
     }

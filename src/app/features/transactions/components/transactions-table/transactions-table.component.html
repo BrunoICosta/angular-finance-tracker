@@ -34,7 +34,7 @@
           @if (compact()) {
             <app-category-icon
               [icon]="category?.icon ?? 'help'"
-              [color]="category?.color ?? '#7b8794'"
+              [color]="category?.color ?? '#8a8f98'"
               [size]="32"
             />
           }
@@ -59,10 +59,10 @@
       </th>
       <td mat-cell *matCellDef="let row">
         @let category = categoryById().get(row.categoryId);
-        <span class="chip" [style.--category-color]="category?.color ?? '#7b8794'">
+        <span class="chip" [style.--category-color]="category?.color ?? '#8a8f98'">
           <app-category-icon
             [icon]="category?.icon ?? 'help'"
-            [color]="category?.color ?? '#7b8794'"
+            [color]="category?.color ?? '#8a8f98'"
             [size]="24"
           />
           {{ category?.name ?? ('common.noCategory' | transloco) }}

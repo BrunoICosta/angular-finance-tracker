@@ -1,79 +1,80 @@
 :host {
   display: block;
-  container-type: inline-size;
 }
 
-.layout {
-  display: grid;
-  gap: 20px;
-  align-items: center;
-
-  @container (min-width: 540px) {
-    grid-template-columns: 220px 1fr;
-  }
-}
-
-.chart {
-  position: relative;
-  height: 220px;
-}
-
-.chart__center {
-  position: absolute;
-  inset: 0;
+.total {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 16px;
 }
 
-.chart__total {
-  font: var(--mat-sys-title-medium);
-  font-weight: 700;
+.total__value {
+  font: var(--mat-sys-title-large);
+  font-weight: 500;
 }
 
-.chart__caption {
+.total__caption {
   color: var(--mat-sys-on-surface-variant);
   font: var(--mat-sys-body-small);
 }
 
-.legend {
+.ranking {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.legend__item {
+.ranking__item {
   display: grid;
-  grid-template-columns: 10px 1fr auto auto;
+  grid-template-columns: 8px minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 10px;
+  column-gap: 8px;
+  row-gap: 4px;
   font: var(--mat-sys-body-medium);
 }
 
-.legend__dot {
-  width: 10px;
-  height: 10px;
+.ranking__dot {
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
 }
 
-.legend__name {
+.ranking__name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.legend__share {
+.ranking__share {
   color: var(--mat-sys-on-surface-variant);
   font: var(--mat-sys-body-small);
 }
 
-.legend__value {
-  min-width: 5.5rem;
+.ranking__value {
+  min-width: 96px;
   text-align: right;
-  font-weight: 600;
+  font-weight: 500;
+}
+
+.ranking__track {
+  grid-column: 2 / -1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--mat-sys-surface-container-high);
+}
+
+.ranking__bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mat-sys-outline);
+
+  &--lead {
+    background: var(--mat-sys-primary);
+  }
 }

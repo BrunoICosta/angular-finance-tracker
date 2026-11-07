@@ -8,8 +8,7 @@ html {
   @include mat.theme(
     (
       color: (
-        primary: mat.$violet-palette,
-        tertiary: mat.$cyan-palette,
+        primary: mat.$azure-palette,
       ),
       typography: (
         plain-family: 'Inter, Roboto, system-ui, sans-serif',
@@ -18,6 +17,17 @@ html {
       density: 0,
     )
   );
+
+  // Graphite surfaces instead of the tinted M3 ones; color stays in the figures and charts.
+  --mat-sys-surface: light-dark(#fafafa, #141415);
+  --mat-sys-surface-container-lowest: light-dark(#ffffff, #19191b);
+  --mat-sys-surface-container-low: light-dark(#fafafa, #141415);
+  --mat-sys-surface-container: light-dark(#f4f4f5, #1f1f21);
+  --mat-sys-surface-container-high: light-dark(#efeff0, #232325);
+  --mat-sys-surface-container-highest: light-dark(#e8e8ea, #2a2a2d);
+  --mat-sys-on-surface: light-dark(#171717, #ededed);
+  --mat-sys-on-surface-variant: light-dark(#525252, #a1a1a6);
+  --mat-sys-outline-variant: light-dark(rgb(23 23 23 / 8%), rgb(237 237 237 / 8%));
 
   &.dark-theme {
     color-scheme: dark;
@@ -85,7 +95,10 @@ a {
   color: var(--app-expense);
 }
 
+// Ledger figures: every amount in mono with tabular digits. !important because component
+// styles often set the `font` shorthand on the same element, which would reset the family.
 .tabular {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace !important;
   font-variant-numeric: tabular-nums;
 }
 
